@@ -2,7 +2,9 @@
 
 namespace Splicewire\Knowledge\Determination\Adjudication;
 
-use Spatie\LaravelData\Data;
+use Spatie\LaravelData\Support\Creation\CreationContext;
+use Spatie\LaravelData\Support\Creation\CreationContextFactory;
+use Splicewire\Knowledge\Adjudication\Assertion;
 
 /**
  * An asserted compliance claim, addressable on its own: a subject asserts a
@@ -23,14 +25,20 @@ use Spatie\LaravelData\Data;
  * rule requires, under this relation?" A permissibility check is typically
  * `eq`/`in`; a numeric tolerance is `lte`/`gte` (used by the substantiation axis).
  */
-class DeterminationClaim extends Data
+class DeterminationClaim extends Assertion
 {
+    /** Enumeration helpers return arrays, not magical Data creation results. */
+    public static function factory(?CreationContext $creationContext = null): CreationContextFactory
+    {
+        return parent::factory($creationContext)->ignoreMagicalMethod('fromContext', 'fromSubject');
+    }
+
     public function __construct(
         /** The asserted facet id, used as the verdict dimension and citation handle. */
-        public string $facetPath,
+        string $facetPath,
 
         /** The asserted value the merchant claims. */
-        public mixed $value,
+        mixed $value,
 
         /** The resolver requirement_key this claim is judged against. */
         public string $requirementKey,
@@ -39,6 +47,8 @@ class DeterminationClaim extends Data
         public string $operator = 'eq',
 
         /** Optional trust rank of the assertion itself (higher is stronger); null when unqualified. */
-        public ?int $provenance = null,
-    ) {}
+        ?int $provenance = null,
+    ) {
+        parent::__construct($facetPath, $value, $provenance);
+    }
 }
