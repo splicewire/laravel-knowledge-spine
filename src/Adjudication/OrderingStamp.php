@@ -6,8 +6,8 @@ use Carbon\CarbonImmutable;
 use InvalidArgumentException;
 use Spatie\LaravelData\Data;
 use Splicewire\Knowledge\Knowledge\Instant;
-use Splicewire\Knowledge\Knowledge\Ordinal;
 use Splicewire\Knowledge\Knowledge\OrderingPoint;
+use Splicewire\Knowledge\Knowledge\Ordinal;
 
 /**
  * A serializable projection of an {@see OrderingPoint} — `(kind, value)` — so a
